@@ -56,7 +56,7 @@ jobs:
           set -euo pipefail
           python3 -m py_compile target-project/unity/Blender/FoundryPreview/verify_garage_layout.py
           python3 target-project/unity/Blender/FoundryPreview/verify_garage_layout.py
-          echo 'Deck corner + mobile stair ascent + NF-BW01 camera regression gate passed'
+          echo 'Deck corner + source-aligned physical stair collision + NF-BW01 camera regression gate passed'
       - name: Install Blender
         shell: bash
         run: |
