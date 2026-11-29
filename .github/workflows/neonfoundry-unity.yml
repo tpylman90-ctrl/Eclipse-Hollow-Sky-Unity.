@@ -72,6 +72,8 @@ jobs:
           grep -q NEON_FOUNDRY_UNITY_BLENDER_OK blender-forge.log
           test -s target-project/unity/Assets/Resources/Foundry/ForgeReviewCraft.obj
           test -s target-project/unity/Assets/Resources/Foundry/FoundryGarage.obj
+          test -s target-project/unity/Assets/Resources/Foundry/GarageWalkSurfaces.obj
+          grep -q NEON_FOUNDRY_WALK_MESHES_OK blender-forge.log
           test -s target-project/unity/Assets/Resources/Foundry/ForgeReviewCraft.mtl
           test -s target-project/unity/Assets/Resources/Foundry/FoundryGarage.mtl
           grep -q NEON_FOUNDRY_MOBILE_BATCHING_OK blender-forge.log
