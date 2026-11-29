@@ -1,0 +1,59 @@
+name: Neon Cross Unity Android Flythrough
+
+on:
+  push:
+    branches: [build/neon-cross-flythrough]
+    paths: [.github/workflows/neon-cross-flythrough.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+      UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+      UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+    steps:
+      - name: Check out pinned Neon Foundry Unity prototype
+        uses: actions/checkout@v4
+        with:
+          repository: tpylman90-ctrl/NeonFoundry-Racing
+          ref: f9b954e51d80bcc9d5805aec54acfb2f24c3de5b
+          path: target-project
+          persist-credentials: false
+      - name: Export the Blender FORGE craft
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq blender
+          blender --background --factory-startup --python-exit-code 1 --python target-project/unity/Blender/FoundryPreview/generate_assets.py
+          test -s target-project/unity/Assets/Resources/Foundry/ForgeReviewCraft.obj
+      - name: Build with the shared Unity Android runner
+        continue-on-error: true
+        uses: game-ci/unity-builder@v6
+        with:
+          projectPath: target-project/unity
+          unityVersion: 6000.3.27f2
+          targetPlatform: Android
+          androidExportType: androidPackage
+          buildsPath: target-project/unity/Builds
+          buildMethod: NeonCrossBuild.BuildAndroid
+          cliVersion: v0.1.77
+          versioning: Custom
+          version: 0.1.${{ github.run_number }}
+      - name: Verify APK integrity
+        run: |
+          set -euo pipefail
+          apk=target-project/unity/Builds/Android/NeonCross-Flythrough.apk
+          test -s "$apk"
+          unzip -tqq "$apk"
+          sha256sum "$apk"
+      - name: Upload Neon Cross flythrough APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: NeonCross-Flythrough-APK
+          path: target-project/unity/Builds/Android/NeonCross-Flythrough.apk
+          if-no-files-found: error
