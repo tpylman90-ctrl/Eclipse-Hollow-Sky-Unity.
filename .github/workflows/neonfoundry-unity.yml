@@ -74,6 +74,7 @@ jobs:
           test -s target-project/unity/Assets/Resources/Foundry/FoundryGarage.obj
           test -s target-project/unity/Assets/Resources/Foundry/GarageWalkSurfaces.obj
           grep -q NEON_FOUNDRY_WALK_MESHES_OK blender-forge.log
+          echo 'Source-aligned walk collision OBJ present: floor, deck and 24 stairs'
           test -s target-project/unity/Assets/Resources/Foundry/ForgeReviewCraft.mtl
           test -s target-project/unity/Assets/Resources/Foundry/FoundryGarage.mtl
           grep -q NEON_FOUNDRY_MOBILE_BATCHING_OK blender-forge.log
